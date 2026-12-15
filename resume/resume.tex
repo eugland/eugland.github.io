@@ -1,0 +1,273 @@
+%-------------------------
+% Resume in Latex
+% Author : Jake Gutierrez
+% Based off of: https://github.com/sb2nov/resume
+% License : MIT
+%------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{tikz}
+\ifdefined\pdfgentounicode\input{glyphtounicode}\fi
+
+
+%----------FONT OPTIONS----------
+% sans-serif
+% \usepackage[sfdefault]{FiraSans}
+% \usepackage[sfdefault]{roboto}
+% \usepackage[sfdefault]{noto-sans}
+% \usepackage[default]{sourcesanspro}
+
+% serif
+% \usepackage{CormorantGaramond}
+% \usepackage{charter}
+
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.2in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Ensure that generate pdf is machine readable/ATS parsable
+\ifdefined\pdfgentounicode\pdfgentounicode=1\fi
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+% Keep each role on one page: no breaks inside a role, breaks allowed only before one.
+\makeatletter
+\@itempenalty=10000 \@beginparpenalty=10000 \@endparpenalty=10000
+\makeatother
+\interlinepenalty=10000
+
+\newcommand{\resumeSubheading}[4]{
+  \pagebreak[2]\vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeDegree}[6]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+      \textit{\small#5} & \textit{\small #6} \\
+    \end{tabular*}\vspace{-1pt}
+}
+
+\newcommand{\resumeSubSubheading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{\small#1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{0pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+\newcommand{\ExternalLink}{%
+    \tikz[x=1.2ex, y=1.2ex, baseline=-0.05ex]{% 
+        \begin{scope}[x=1ex, y=1ex]
+            \clip (-0.1,-0.1) 
+                --++ (-0, 1.2) 
+                --++ (0.6, 0) 
+                --++ (0, -0.6) 
+                --++ (0.6, 0) 
+                --++ (0, -1);
+            \path[draw, 
+                line width = 0.5, 
+                rounded corners=0.5] 
+                (0,0) rectangle (1,1);
+        \end{scope}
+        \path[draw, line width = 0.5] (0.5, 0.5) 
+            -- (1, 1);
+        \path[draw, line width = 0.5] (0.6, 1) 
+            -- (1, 1) -- (1, 0.6);
+        }
+    }
+    
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{document}
+
+%----------HEADING----------
+
+\begin{center}
+    \textbf{\Huge \scshape Eugene (Yujing) Wang} \\ \vspace{0pt}
+    \small 672-200-3564 $|$ \href{mailto:eugene.r.w.12@gmail.com}{\underline{eugene.r.w.12@gmail.com}} $|$ 
+    \href{https://www.linkedin.com/in/eugland}{\underline{in/eugland}} $|$
+    \href{https://eugland.github.io}{\underline{eugland.github.io}} $|$
+    \href{https://orcid.org/0000-0003-2219-8946}{\underline{orcid/0000-0003-2219-8946}}
+\end{center}
+
+%-----------Publications and Awards-----------
+
+    
+
+%-----------Summary-----------
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+\resumeSubHeadingListStart
+\resumeSubheading
+    {Software Developer}{2025 -- Present}
+    {Fortinet}{Vancouver, BC}
+    \resumeItemListStart
+        \resumeItem{Work on the cloud security platform: the services that work out who can do what across AWS, Azure and Google Cloud, and the data security product beside it. 77 pull requests merged across six repositories in the second half of 2026.}
+        \resumeItem{Extended entitlement analysis for Azure and Google Cloud identities so risky permissions are flagged the way they already were for AWS: privilege passing, credential exposure and resource exposure. Added detection of Google Cloud service account impersonation chains.}
+        \resumeItem{Corrected how cloud audit logs are matched to permissions, so access that is in use stops showing as unused and denied calls stop counting as use. Reworked the unused-access rules for identities whose usage is unknown and for individual access keys.}
+        \resumeItem{Traced a production incident where graph-building jobs for a very large tenant kept running out of memory. Separated how memory is sized for the job and for its graph database, and fixed error handling that mistook dropped connections for out-of-memory failures.}
+        \resumeItem{Fixed a race that could lose scan results in the data classification engine, and wrote the Terraform and quickstart guides customers use to deploy it on Azure and AWS. Added an AI review step and a deleted-test guard to the team's pull request checks.}
+    \resumeItemListEnd
+
+\resumeSubheading
+    {Software Engineer}{September 2022 -- September 2024}
+    {Microsoft}{Seattle, WA}
+    \resumeItemListStart
+        \resumeItem{Designed and built backend services for developer tooling in C\# and Python: job orchestration, container lifecycle management, and event-driven state transitions on Azure Service Bus and durable functions.}
+        \resumeItem{Hosted the Smart Starter service on Kubernetes with autoscaling, health probes and Helm-based deployment, keeping environments identical and available across global clusters.}
+        \resumeItem{Wrote predictive idle-VM logic in Python with a 2-minute buffer, using telemetry from Azure Monitor and Kusto. It cut premature shutdowns and sped up container restarts across global build agents.}
+        \resumeItem{Moved authentication from personal access tokens to certificate-based OAuth for GitHub and Azure DevOps integrations, which enabled long-lived automation across tenants.}
+        \resumeItem{Built a pull request assistant on OpenAI Codex that drafts PR summaries and pytest unit tests.}
+        \resumeItem{Led incident triage and recovery during global outages, including the CrowdStrike kernel issue, restoring build agents under SLA pressure.}
+    \resumeItemListEnd
+
+\resumeSubheading
+    {Senior Software Developer}{January 2022 -- September 2022}
+    {Capital One}{Toronto, ON}
+    \resumeItemListStart
+        \resumeItem{Led a team building the credit limit feature for the SecuredCard product, deployed as Java services on AWS.}
+        \resumeItem{Designed a publisher-subscriber architecture for credit limit increase applications, replacing the earlier file-based process.}
+        \resumeItem{Described customer scenarios as Cucumber tests and used Jenkins and GitHub CI to hold quality.}
+        \resumeItem{Planned the split of the legacy monolith into Lambda microservices, then merged some back to improve latency and cost.}
+        \resumeItem{Designed and regularly tested an AWS multi-region failover plan that switches over in under 500 ms.}
+    \resumeItemListEnd
+
+\resumeSubheading
+    {Senior Software Developer}{August 2021 -- January 2022}
+    {Ontario Health}{Toronto, ON}
+    \resumeItemListStart
+        \resumeItem{Led a team of 3 developers through a full cycle of design, development and delivery of a full-stack Angular and Node.js application.}
+        \resumeItem{Brought in NestJS, Bootstrap and Storybook, which cut delivery time in half, to 3 months.}
+        \resumeItem{Enforced accessibility compliance on all major browsers and screen sizes.}
+        \resumeItem{Supported the lab app through the COVID-19 variant surges so tests were counted and reported.}
+    \resumeItemListEnd
+
+\resumeSubheading
+    {Software Developer (Co-op)}{Sept. 2018 -- Jan. 2019}
+    {CGI}{Markham, ON}
+    \resumeItemListStart
+        \resumeItem{Maintained and tuned CI/CD pipelines on GitLab CI and Docker Swarm for large distributed builds across private banking clients.}
+        \resumeItem{Deployed internal services on Kubernetes to compare resilience and scaling against Docker Swarm, working with Helm, pod health probes and persistent volumes.}
+        \resumeItem{Presented internal research comparing Kubernetes and Docker Swarm on resource efficiency, fault tolerance and operational overhead.}
+        \resumeItem{Automated deployment and rollback with shell scripts and GitLab runners, which made releases more reliable and less manual.}
+    \resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+\section{Research Publications}
+\resumeSubHeadingListStart
+    \resumeProjectHeading
+        {\href{https://arxiv.org/pdf/2511.18854}{Y. Wang, W. Hong "\textbf{Time Travel: LLM-Assisted Semantic Behavior Localization with Git Bisect}" \ExternalLink}}{2025}
+        \resumeItemListStart
+            \resumeItem{Introduces an LLM-augmented bisect workflow that boosts semantic bug-finding accuracy and reduces traversal time by up to 2$\times$.}
+        \resumeItemListEnd
+
+    \resumeProjectHeading
+        {\href{https://ieeexplore.ieee.org/abstract/document/9031129}{Y. Wang, Q. Bao "\textbf{Adapting a Container Infrastructure for Autonomous Vehicles}" \ExternalLink}}{2020}
+        \resumeItemListStart
+            \resumeItem{[57 citations] Used signal latency as a criterion to evaluate container runtimes for mixed-criticality automotive systems.}
+        \resumeItemListEnd
+
+    \resumeProjectHeading
+        {\href{https://arxiv.org/abs/1911.07444}{Y. Wang, Q. Bao "\textbf{A Code Injection Method for Rapid Docker Image Building}" \ExternalLink}}{2019}
+        \resumeItemListStart
+            \resumeItem{Rebuilds a Docker image by patching only the changed layer, which cuts rebuild time for interpreted languages from $O(n)$ in layer size to $O(1)$.}
+        \resumeItemListEnd
+
+    \resumeProjectHeading
+        {\href{https://arxiv.org/abs/1911.02275}{Y. Wang, D. Ma "\textbf{A Process in Architecting Microservices with Docker, Kubernetes, and Istio}" \ExternalLink}}{2019}
+        \resumeItemListStart
+            \resumeItem{[9 citations] Performed analysis of service mesh orchestration patterns for applications of varying scales and performance requirements.}
+        \resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+%-----------PROGRAMMING SKILLS-----------
+\section{Skills and Certifications}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Certificate} {Microsoft AI developer, Microsoft Azure Admin, Amazon AWS solutions developer, Google Cloud Developer, Google Kubernetes Architect:10622413, CISSP - Training}
+     \textbf{Languages}{: Java, Python, C++, C\#, Kotlin, HTML/CSS, Kusto} \\
+     \textbf{Frameworks}{: .Net, Android, Tensorflow, Angular, Node.js, Flask, Pytorch, JUnit, Spring Boot} \\
+     \textbf{Devops}{: Azure, AWS, GCP, Kubernetes, Terraform, MongoDB, Cuda, Git, Docker} \\
+     \textbf{Interests: } Hiking, Paddling
+    }}
+ \end{itemize}
+
+%-------------------------------------------
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeDegree
+      {University of Waterloo}{Waterloo, ON}
+      { Master of Engineering, Computer Engineering }{ Sep. 2021 -- Aug. 2022}
+      { Bachelor of Science, Honours Physics}{Sept. 2016 -- Aug. 2021}
+  \resumeSubHeadingListEnd
+
+ 
+ 
+ 
+\end{document}

@@ -1,320 +1,642 @@
 <!DOCTYPE html>
-<html>
-
-  <head>
-    <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<meta http-equiv="X-UA-Compatible" content="IE=edge">
-
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eugene Wang</title>
-<meta name="description" content="Eugene Wang's Personal Website">
+<meta name="description" content="Eugene (Yujing) Wang, software developer working on cloud security and infrastructure at Fortinet.">
+<link rel="canonical" href="https://eugland.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Eugene Wang">
+<meta property="og:description" content="Software developer working on cloud security and infrastructure at Fortinet.">
+<meta property="og:url" content="https://eugland.github.io/">
+<meta property="og:image" content="https://eugland.github.io/assets/img/prof_pic.jpg">
+<link rel="icon" href="./assets/img/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a dark identity panel pinned on the left (who, where to go, how to reach),
+   and the work scrolling on the right: roles as rows, projects as picture cards. */
+:root {
+  --paper: #f6f7f9;
+  --card: #ffffff;
+  --ink: #111318;
+  --muted: #5d6470;
+  --rule: #dfe2e8;
+  --accent: #c8371a;
+  --side: #111a2e;
+  --side-ink: #f2f4f8;
+  --side-muted: #a9b3c7;
+  --side-accent: #ff9a78;
+  --display: "Bricolage Grotesque", "Arial Narrow", Arial, sans-serif;
+  --body: "Instrument Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono: "IBM Plex Mono", Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #0e1118;
+    --card: #151a24;
+    --ink: #e9ecf2;
+    --muted: #98a1b0;
+    --rule: #262d3a;
+    --accent: #ff8a66;
+    --side: #070a11;
+  }
+}
 
-<!-- Open Graph -->
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem/1.6 var(--body);
+}
+p { margin: 0; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+img { max-width: 100%; }
 
+.page { display: grid; grid-template-columns: minmax(16.5rem, 18rem) minmax(0, 1fr); }
 
-<!-- Bootstrap & MDB -->
-<link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet" integrity="sha512-MoRNloxbStBcD8z3M/2BmnT+rg4IsMxPkXaGh2zD6LGNNFE80W3onsAhRcMAMrSoyWL9xD7Ert0men7vR8LUZg==" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/mdbootstrap/4.19.1/css/mdb.min.css" integrity="sha512-RO38pBRxYH3SoOprtPTD86JFOclM51/XTIdEPh5j8sj4tp8jmQIx26twG52UaLi//hQldfrh7e51WzP9wuP32Q==" crossorigin="anonymous" />
+/* Identity panel */
+.side {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 3rem 2rem 2rem;
+  background: var(--side);
+  color: var(--side-ink);
+}
+.side a { color: var(--side-ink); text-decoration-color: var(--side-accent); }
+.side a:focus-visible { outline-color: var(--side-accent); }
+.portrait { width: 6rem; height: 6rem; object-fit: cover; object-position: 50% 15%; border-radius: 50%; }
+h1 { margin: 0; font: 700 3rem/0.98 var(--display); letter-spacing: -0.03em; }
+.aka { margin-top: 0.6rem; font: 400 0.8125rem/1.4 var(--mono); color: var(--side-muted); }
+.bio { font-size: 1rem; }
+.side nav ul, .contact { margin: 0; padding: 0; list-style: none; }
+.side nav ul { display: flex; flex-direction: column; gap: 0.15rem; }
+.side nav a {
+  display: block;
+  padding: 0.3rem 0 0.3rem 0.9rem;
+  border-left: 2px solid color-mix(in srgb, var(--side-ink) 22%, transparent);
+  font: 600 1.05rem/1.4 var(--display);
+  text-decoration: none;
+}
+.side nav a:hover { border-left-color: var(--side-accent); }
+.side nav a[aria-current] { border-left-color: var(--side-accent); color: var(--side-accent); }
+.actions { display: flex; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0.5rem 1.1rem;
+  white-space: nowrap;
+  border: 1.5px solid var(--side-accent);
+  border-radius: 6px;
+  font: 600 0.875rem/1.2 var(--body);
+  text-decoration: none;
+}
+.email { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.45rem; font: 400 0.8125rem/1.5 var(--mono); }
+.copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--side-ink) 35%, transparent);
+  border-radius: 4px;
+  background: none;
+  color: var(--side-ink);
+  cursor: pointer;
+}
+.copy:hover { border-color: var(--side-accent); color: var(--side-accent); }
+.copy:focus-visible { outline: 2px solid var(--side-accent); outline-offset: 3px; }
+.copied { font-size: 0.75rem; color: var(--side-accent); }
+.btn.primary { background: var(--side-accent); color: #1c0e08; }
+.btn:hover { background: color-mix(in srgb, var(--side-accent) 18%, transparent); }
+.btn.primary:hover { background: color-mix(in srgb, var(--side-accent) 85%, #fff); }
+.contact { display: flex; flex-wrap: wrap; gap: 0.35rem 1.1rem; font: 400 0.875rem/1.5 var(--mono); }
+.side nav { margin-top: 0.75rem; }
 
-<!-- Fonts & Icons -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css"  integrity="sha512-1PKOgIY59xJ8Co8+NE6FZ+LOAZKjy+KY8iq0G4B3CyeY6wYHN3yt9PW0XpSriVlkMXe40PTKnXrLnZ9+fkDaog==" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.0/css/academicons.min.css" integrity="sha512-W4yqoT1+8NLkinBLBZko+dFB2ZbHsYLDdr50VElllRcNt2Q4/GSs6u71UHKxB7S6JEMCp5Ve4xjh3eGQl/HRvg==" crossorigin="anonymous">
-<link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons">
+/* Work column */
+main {
+  max-width: 104rem;
+  padding: 4rem 3.5rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4.5rem;
+}
+section { display: flex; flex-direction: column; gap: 1.75rem; scroll-margin-top: 2rem; }
+h2 {
+  margin: 0;
+  padding-bottom: 0.45rem;
+  border-bottom: 2px solid var(--ink);
+  font: 700 1.9rem/1.15 var(--display);
+  letter-spacing: -0.02em;
+}
+.lede { max-width: 40rem; color: var(--muted); }
+h3 { margin: 0; font: 600 1.2rem/1.3 var(--display); text-wrap: balance; }
+.entries { display: flex; flex-direction: column; gap: 2.1rem; margin: 0; padding: 0; list-style: none; }
+.entry { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 0.3rem 1.5rem; }
+.rail {
+  padding-top: 0.25rem;
+  font: 400 0.8125rem/1.5 var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+.yr { display: block; }
+.body { display: flex; flex-direction: column; gap: 0.5rem; max-width: 42rem; }
+.role { color: var(--muted); font-size: 0.9375rem; }
+.meta { color: var(--muted); font-size: 0.9375rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.15rem 0 0; padding: 0; list-style: none; }
+.tags li {
+  padding: 0.05rem 0.45rem;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  font: 400 0.75rem/1.6 var(--mono);
+  color: var(--muted);
+}
+.links { display: flex; flex-wrap: wrap; gap: 0.2rem 1.1rem; font: 400 0.875rem/1.5 var(--mono); }
 
-<!-- Code Syntax Highlighting -->
-<link rel="stylesheet" href="https://gitcdn.link/repo/jwarby/jekyll-pygments-themes/master/github.css" />
+/* Project cards */
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin: 0; padding: 0; list-style: none; }
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+}
+.media { aspect-ratio: 2 / 1; margin: 0; background: var(--side); overflow: hidden; }
+.media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.media img.left { object-position: left; }
+.media pre {
+  margin: 0;
+  height: 100%;
+  padding: 1.1rem 1.25rem;
+  overflow: hidden;
+  font: 400 0.8125rem/1.65 var(--mono);
+  color: var(--side-ink);
+}
+.media pre .c { color: var(--side-muted); }
+.media pre .s { color: var(--side-accent); }
+.card-body { display: flex; flex-direction: column; gap: 0.5rem; padding: 1.1rem 1.25rem 1.25rem; flex: 1; }
+.kind { font: 400 0.75rem/1.5 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+.card-body p { font-size: 0.9875rem; }
+.card-body .links { margin-top: auto; padding-top: 0.4rem; }
 
-<!-- Styles -->
-<link rel="shortcut icon" href="./assets/img/favicon.ico">
-<link rel="stylesheet" href="./assets/css/main.css">
+/* Theme cards inside the current role */
+.lead .body { max-width: none; }
+.lead .body > p { max-width: 42rem; }
+.more .themes { margin-top: 0.8rem; }
+.themes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin: 0; padding: 0; list-style: none; }
+.theme {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.1rem 1.25rem 1.25rem;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--accent);
+  border-radius: 8px;
+}
+.theme p { font-size: 0.9875rem; }
 
-<link rel="canonical" href="/">
+/* Click a role to read the detail */
+.more > ul:not(.themes) { display: flex; flex-direction: column; gap: 0.45rem; margin: 0.6rem 0 0; padding-left: 1.1rem; color: var(--muted); }
+.more[open] summary { margin-bottom: 0.1rem; }
 
-<!-- Theming-->
+/* Research */
+.finding { font-weight: 500; }
+details { font-size: 0.9375rem; }
+summary { cursor: pointer; width: fit-content; font: 400 0.875rem/1.5 var(--mono); color: var(--accent); }
+details p { margin-top: 0.5rem; color: var(--muted); }
 
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 4rem 3rem; }
+.plain { display: flex; flex-direction: column; gap: 1.1rem; margin: 0; padding: 0; list-style: none; }
+.plain .rail { padding-top: 0; }
+dl { margin: 0; display: flex; flex-direction: column; gap: 1rem; }
+dd { margin: 0; }
 
-    
-<!-- MathJax -->
-<script type="text/javascript">
-  window.MathJax = {
-    tex: {
-      tags: 'ams'
-    }
-  };
-</script>
-<script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.1.2/es5/tex-mml-chtml.js"></script>
-<script defer src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+footer {
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--rule);
+  font: 400 0.8125rem/1.5 var(--mono);
+  color: var(--muted);
+}
 
+/* Wide screens: put the work side by side instead of leaving the right edge empty. */
+@media (min-width: 80rem) {
+  #experience .entries { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.6rem 3.5rem; }
+  #experience .entry { grid-template-columns: minmax(0, 1fr); align-content: start; }
+  #experience .rail { padding-top: 0; }
+  #experience .lead { grid-column: 1 / -1; }
+  #research .entries { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.6rem 3.5rem; }
+  #research .entry { grid-template-columns: minmax(0, 1fr); align-content: start; }
+  #research .rail { padding-top: 0; }
+  #research .yr { display: inline; }
+}
+@media (min-width: 100rem) {
+  .themes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 
-  </head>
+@media (max-width: 56rem) {
+  .page { grid-template-columns: minmax(0, 1fr); }
+  .side { position: static; height: auto; overflow: visible; padding: 2.5rem 1.25rem 2rem; }
+  h1 { font-size: 2.7rem; }
+  .side nav ul { flex-direction: row; flex-wrap: wrap; gap: 0.3rem 1.3rem; }
+  .side nav a { padding: 0; border-left: 0; }
+  .contact { margin-top: 0; }
+  main { padding: 2.5rem 1.25rem 2rem; gap: 3.25rem; }
+  .entry { grid-template-columns: minmax(0, 1fr); }
+  .rail { padding-top: 0; }
+  .yr { display: inline; }
+  .cards, .themes { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+</head>
+<body>
+<div class="page">
 
-  <body class="fixed-top-nav sticky-bottom-footer">
-
-    <!-- Header -->
-
-    <header>
-
-    <!-- Nav Bar -->
-    <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top">
-    <div class="container">
-      
-        <!-- Social Icons -->
-        <div class="row ml-1 ml-sm-0">
-          <span class="contact-icon text-center">
-   
-  <a href="mailto:eugene.r.w.12@gmail.com"><i class="fas fa-envelope"></i></a>   
-  <a href="https://scholar.google.ca/citations?user=mp5TS5UAAAAJ&hl=en" target="_blank" title="Google Scholar"><i class="ai ai-google-scholar"></i></a>
-  <a href="https://github.com/eugland" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
-  <a href="https://www.linkedin.com/in/eugland/" target="_blank" title="Twitter"><i class="fab fa-linkedin"></i></a>
-  <a href="https://orcid.org/0000-0003-2219-8946" target="_blank" title="Twitter"><i class="fab fa-orcid"></i></a>
-  
-  
-  
-  
-</span>
-
-        </div>
-      
-      <!-- Navbar Toogle -->
-      <button class="navbar-toggler collapsed ml-auto" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="sr-only">Toggle navigation</span>
-        <span class="icon-bar top-bar"></span>
-        <span class="icon-bar middle-bar"></span>
-        <span class="icon-bar bottom-bar"></span>
-      </button>
-      <div class="collapse navbar-collapse text-right" id="navbarNav">
-        <ul class="navbar-nav ml-auto flex-nowrap">          
-          <!-- Other pages -->
-          <li class="nav-item ">
-              <a class="nav-link" href="./assets/pdf/cv.pdf">
-                Curriculum Vitae
-              </a>
-          </li>
-        </ul>
-      </div>
+  <header class="side">
+    <img class="portrait" src="./assets/img/prof_pic.jpg" alt="Portrait of Eugene Wang" width="2104" height="1408">
+    <div>
+      <h1>Eugene Wang</h1>
+      <p class="aka">publishes as Yujing Wang</p>
     </div>
-  </nav>
-</header>
-
-    <!-- Content -->
-
-    <div class="container mt-5">
-      <div class="post">
-
-  <header class="post-header">
-    <h1 class="post-title">
-     <span class="font-weight-bold">Eugene</span> Wang
-    </h1>
-     <p class="desc"></p>
+    <p class="bio">I build cloud security and infrastructure software at Fortinet, and ship small apps of my own.</p>
+    <div class="actions">
+      <a class="btn primary" href="./assets/pdf/cv.pdf">Résumé <span aria-hidden="true">↓</span></a>
+    </div>
+    <p class="email">
+      <span id="email">eugene.r.w.12@gmail.com</span>
+      <button class="copy" type="button" id="copy-email" aria-label="Copy email address" title="Copy email address">
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-1a1 1 0 0 0-1-1h-7a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h1"/></svg>
+      </button>
+      <span class="copied" id="copy-status" role="status"></span>
+    </p>
+    <ul class="contact">
+      <li><a href="https://github.com/eugland">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/eugland/">LinkedIn</a></li>
+      <li><a href="https://scholar.google.com/citations?user=mp5TS5UAAAAJ&amp;hl=en">Scholar</a></li>
+      <li><a href="https://orcid.org/0000-0003-2219-8946">ORCID</a></li>
+    </ul>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#experience" aria-current="true">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#education">Education and tools</a></li>
+      </ul>
+    </nav>
   </header>
 
-  <article>
-    
-    <div class="profile float-right">
-        <img class="img-fluid z-depth-1 rounded" src="./assets/img/prof_pic.jpg">
-    </div>
-    
+  <main>
 
-    <div class="clearfix" align="justify">
-        <p>Hi, I'm Eugene, an AI researcher, an Android developer, and an autonomous vehicle engineer. My research interest is building efficient decentralized systems and Explainable Artificial Intelligence.</p>
-        
-        <p>I completed my undergrad in Physics at the University of Waterloo and am doing a master's in Computer Engineering. I am currently in the job market seeking to join a vibrant team! Don't hesitate to check out my <a href="/assets/pdf/cv.pdf"><u>résumé</u></a> and reach me at my <a href="mailto:eugene.r.w.12@gmail.com"><u>email</u></a> </p>
+    <section id="experience" aria-labelledby="experience-h">
+      <h2 id="experience-h">Experience</h2>
+      <ol class="entries">
+        <li class="entry lead">
+          <div class="rail">2025 – present</div>
+          <div class="body">
+            <div>
+              <h3>Fortinet</h3>
+              <p class="role">Software Developer · cloud security</p>
+            </div>
+            <p>I work on the cloud security platform: the services that work out who can do what across AWS, Azure and Google Cloud, and the data security product beside it. 77 pull requests merged across six repositories in the second half of 2026.</p>
+            <ul class="tags" aria-label="Technologies">
+              <li>Go</li><li>Python</li><li>Neo4j</li><li>Spark</li><li>Kubernetes</li><li>Helm</li><li>Terraform</li><li>AWS</li><li>Azure</li><li>Google Cloud</li>
+            </ul>
+            <details class="more">
+              <summary>What I do at Fortinet</summary>
+              <ul class="themes">
+                <li class="theme">
+                  <span class="kind">Identity and entitlements</span>
+                  <h3>Who can do what, in three clouds</h3>
+                  <p>Extended entitlement analysis for Azure and Google Cloud identities so risky permissions are flagged the way they already were for AWS: privilege passing, credential exposure and resource exposure. Added detection of Google Cloud service account impersonation chains.</p>
+                </li>
+                <li class="theme">
+                  <span class="kind">Usage analysis</span>
+                  <h3>Telling used access from unused</h3>
+                  <p>Corrected how cloud audit logs are matched to permissions, so access that is in use stops showing as unused and denied calls stop counting as use. Reworked the unused-access rules for identities whose usage is unknown and for individual access keys.</p>
+                </li>
+                <li class="theme">
+                  <span class="kind">Reliability</span>
+                  <h3>Graph jobs that survive large tenants</h3>
+                  <p>Traced a production incident where graph-building jobs for a very large tenant kept running out of memory. Separated how memory is sized for the job and for its graph database, and fixed error handling that mistook dropped connections for out-of-memory failures.</p>
+                </li>
+                <li class="theme">
+                  <span class="kind">Data security and tooling</span>
+                  <h3>Scanning, deployment and review</h3>
+                  <p>Fixed a race that could lose scan results in the data classification engine, and wrote the Terraform and quickstart guides customers use to deploy it on Azure and AWS. Added an AI review step and a deleted-test guard to the team's pull request checks.</p>
+                </li>
+              </ul>
+            </details>
+          </div>
+        </li>
+        <li class="entry">
+          <div class="rail">2022 – 2024</div>
+          <div class="body">
+            <div>
+              <h3>Microsoft</h3>
+              <p class="role">Software Engineer · Seattle</p>
+            </div>
+            <p>Built backend services for developer tooling, covering job orchestration, container lifecycle management, and event-driven state transitions. Ran the Smart Starter service on Kubernetes across global clusters, and wrote the idle-VM prediction that sped up container restarts on build agents. Led incident triage during global outages, including the CrowdStrike kernel issue.</p>
+            <ul class="tags" aria-label="Technologies">
+              <li>C#</li><li>Python</li><li>Kubernetes</li><li>Helm</li><li>Azure Service Bus</li><li>Kusto</li>
+            </ul>
+            <details class="more">
+              <summary>What I did at Microsoft</summary>
+              <ul>
+                <li>Designed and built backend services for developer tooling in C# and Python: job orchestration, container lifecycle management, and event-driven state transitions on Azure Service Bus and durable functions.</li>
+                <li>Hosted the Smart Starter service on Kubernetes with autoscaling, health probes and Helm-based deployment, keeping environments identical and available across global clusters.</li>
+                <li>Wrote predictive idle-VM logic in Python with a 2-minute buffer, using telemetry from Azure Monitor and Kusto. It cut premature shutdowns and sped up container restarts across global build agents.</li>
+                <li>Moved authentication from personal access tokens to certificate-based OAuth for GitHub and Azure DevOps integrations, which enabled long-lived automation across tenants.</li>
+                <li>Built a pull request assistant on OpenAI Codex that drafts PR summaries and pytest unit tests.</li>
+                <li>Led incident triage and recovery during global outages, including the CrowdStrike kernel issue, restoring build agents under SLA pressure.</li>
+              </ul>
+            </details>
+          </div>
+        </li>
+        <li class="entry">
+          <div class="rail">2022</div>
+          <div class="body">
+            <div>
+              <h3>Capital One</h3>
+              <p class="role">Senior Software Developer · Toronto</p>
+            </div>
+            <p>Led the team that built the credit limit feature for the SecuredCard product. Replaced a file-based process with a publisher-subscriber design, split a legacy monolith into Lambda services, and tested a multi-region failover plan that switches over in under 500 ms.</p>
+            <ul class="tags" aria-label="Technologies">
+              <li>Java</li><li>AWS Lambda</li><li>Cucumber</li><li>Jenkins</li>
+            </ul>
+            <details class="more">
+              <summary>What I did at Capital One</summary>
+              <ul>
+                <li>Led a team building the credit limit feature for the SecuredCard product, deployed as Java services on AWS.</li>
+                <li>Designed a publisher-subscriber architecture for credit limit increase applications, replacing the earlier file-based process.</li>
+                <li>Described customer scenarios as Cucumber tests and used Jenkins and GitHub CI to hold quality.</li>
+                <li>Planned the split of the legacy monolith into Lambda microservices, then merged some back to improve latency and cost.</li>
+                <li>Designed and regularly tested an AWS multi-region failover plan that switches over in under 500 ms.</li>
+              </ul>
+            </details>
+          </div>
+        </li>
+        <li class="entry">
+          <div class="rail">2021 – 2022</div>
+          <div class="body">
+            <div>
+              <h3>Ontario Health</h3>
+              <p class="role">Senior Software Developer · Toronto</p>
+            </div>
+            <p>Led three developers through the design and delivery of a full-stack lab application, and kept it running through the COVID-19 variant surges so that tests were counted and reported. Held the app to accessibility compliance across browsers and screen sizes.</p>
+            <ul class="tags" aria-label="Technologies">
+              <li>Angular</li><li>Node.js</li><li>NestJS</li><li>Storybook</li>
+            </ul>
+            <details class="more">
+              <summary>What I did at Ontario Health</summary>
+              <ul>
+                <li>Led a team of 3 developers through a full cycle of design, development and delivery of a full-stack Angular and Node.js application.</li>
+                <li>Brought in NestJS, Bootstrap and Storybook, which cut delivery time in half, to 3 months.</li>
+                <li>Enforced accessibility compliance on all major browsers and screen sizes.</li>
+                <li>Supported the lab app through the COVID-19 variant surges so tests were counted and reported.</li>
+              </ul>
+            </details>
+          </div>
+        </li>
+        <li class="entry">
+          <div class="rail">2018 – 2019</div>
+          <div class="body">
+            <div>
+              <h3>CGI</h3>
+              <p class="role">Software Developer (co-op) · Markham</p>
+            </div>
+            <p>Maintained CI/CD pipelines for private banking clients, and evaluated Kubernetes as a replacement for Docker Swarm on resource use, fault tolerance, and operating cost.</p>
+            <ul class="tags" aria-label="Technologies">
+              <li>GitLab CI</li><li>Docker Swarm</li><li>Kubernetes</li><li>Shell</li>
+            </ul>
+            <details class="more">
+              <summary>What I did at CGI</summary>
+              <ul>
+                <li>Maintained and tuned CI/CD pipelines on GitLab CI and Docker Swarm for large distributed builds across private banking clients.</li>
+                <li>Deployed internal services on Kubernetes to compare resilience and scaling against Docker Swarm, working with Helm, pod health probes and persistent volumes.</li>
+                <li>Presented internal research comparing Kubernetes and Docker Swarm on resource efficiency, fault tolerance and operational overhead.</li>
+                <li>Automated deployment and rollback with shell scripts and GitLab runners, which made releases more reliable and less manual.</li>
+              </ul>
+            </details>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-h">
+      <h2 id="projects-h">Projects</h2>
+      <p class="lede">Things I built and shipped on my own time.</p>
+      <ul class="cards">
+        <li class="card">
+          <figure class="media"><img src="./assets/img/projects/color-picker.jpg" alt="Color Picker app showing a saved palette and a live camera view of a pink flower" width="1024" height="500" loading="lazy"></figure>
+          <div class="card-body">
+            <span class="kind">Android app</span>
+            <h3>Color Picker: Peek &amp; Capture</h3>
+            <p>Point the camera at anything, or open a photo, and get the color's name, HEX and RGB values, then save it to a palette. Written in Kotlin and localized into more than 30 languages.</p>
+            <div class="links">
+              <a href="https://play.google.com/store/apps/details?id=com.primortex.color">Google Play</a>
+              <a href="https://github.com/eugland/colorpicker">Code</a>
+            </div>
+          </div>
+        </li>
+        <li class="card">
+          <figure class="media"><img class="left" src="./assets/img/projects/new-tab.jpg" alt="New Tab extension showing a grid of most visited sites with visit counts" width="1200" height="480" loading="lazy"></figure>
+          <div class="card-body">
+            <span class="kind">Chrome extension</span>
+            <h3>New Tab: More Recent Visited</h3>
+            <p>A new-tab page that ranks your most visited sites by frequency and recency. The ranking is computed from browser history on your own device, and nothing leaves it.</p>
+            <div class="links">
+              <a href="https://chromewebstore.google.com/detail/new-tab-more-recent-visit/jmejngpjngbinoebfecfbacjieffjjhm">Chrome Web Store</a>
+              <a href="https://eugland.github.io/apps/new-tab/">About</a>
+            </div>
+          </div>
+        </li>
+        <li class="card">
+          <figure class="media"><pre aria-label="wealthsim usage example"><span class="c"># pip install wealthsim</span>
+from wealthsim import login_via_browser
+
+ws = login_via_browser()
+ws.quote(<span class="s">"AAPL"</span>)
+ws.positions()
+ws.activities(10)</pre></figure>
+          <div class="card-body">
+            <span class="kind">Python package</span>
+            <h3>wealthsim</h3>
+            <p>An unofficial Python client for Wealthsimple that reads quotes, accounts, positions and dividends. It is read-only by design and cannot place orders.</p>
+            <div class="links">
+              <a href="https://pypi.org/project/wealthsim/">PyPI</a>
+              <a href="https://github.com/eugland/wealthsim">Code</a>
+            </div>
+          </div>
+        </li>
+        <li class="card">
+          <figure class="media"><img src="./assets/img/projects/hand-over-mandate.jpg" alt="Europa Universalis IV map of East Asia with the mod's Abdication of the Son of Heaven event open" width="1200" height="675" loading="lazy"></figure>
+          <div class="card-body">
+            <span class="kind">Game mod</span>
+            <h3>Hand Over the Mandate</h3>
+            <p>A Europa Universalis IV mod that lets the Emperor of China offer the Mandate of Heaven to a chosen nation, which may accept or refuse. AI emperors use it too when their dynasty is collapsing.</p>
+            <div class="links">
+              <a href="https://github.com/eugland/eu4-hand-over-mandate">Code</a>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section id="research" aria-labelledby="research-h">
+      <h2 id="research-h">Research</h2>
+      <p class="lede">Four papers, on container infrastructure and on LLM-assisted debugging, cited more than 70 times.</p>
+      <ol class="entries">
+        <li class="entry">
+          <div class="rail">arXiv <span class="yr">2025</span></div>
+          <div class="body">
+            <h3>Time Travel: LLM-Assisted Semantic Behavior Localization with Git Bisect</h3>
+            <p class="meta">Yujing Wang, Weize Hong</p>
+            <p class="finding">Adds LLM reasoning to git bisect so it can find the commit that changed behaviour even when tests are flaky. Success rate rose from 74.2 to 80.6 percent, and average bisect time fell by up to half.</p>
+            <details>
+              <summary>Abstract</summary>
+              <p>We present a novel framework that integrates Large Language Models (LLMs) into the Git bisect process for semantic fault localization. Traditional bisect assumes deterministic predicates and binary failure states, assumptions often violated in modern software development due to flaky tests, nonmonotonic regressions, and semantic divergence from upstream repositories. Our system augments bisect traversal with structured chain of thought reasoning, enabling commit by commit analysis under noisy conditions. We evaluate multiple open source and proprietary LLMs for their suitability and fine tune DeepSeekCoderV2 using QLoRA on a curated dataset of semantically labeled diffs. Experiments across multiple open source projects show a 6.4 point absolute gain in success rate from 74.2 to 80.6 percent, leading to significantly fewer failed traversals and up to 2x reduction in average bisect time.</p>
+            </details>
+            <div class="links">
+              <a href="https://arxiv.org/abs/2511.18854">arXiv</a>
+            </div>
+          </div>
+        </li>
+        <li class="entry">
+          <div class="rail">IEEE CCWC <span class="yr">2020</span></div>
+          <div class="body">
+            <h3>Adapting a Container Infrastructure for Autonomous Vehicle Development</h3>
+            <p class="meta">Yujing Wang, Qinyang Bao</p>
+            <p class="finding">Measures what containers cost a mixed-critical system. They add signal delay but respond more predictably, and nesting them does not stack the delay.</p>
+            <details>
+              <summary>Abstract</summary>
+              <p>In the field of Autonomous Vehicle (AV) development, having a robust yet flexible infrastructure enables code to be continuously integrated and deployed, which in turn accelerates the rapid prototyping process. The platform-agnostic and scalable container infrastructure, often exploited by developers in the cloud domain, presents a viable solution addressing this need in AV development. This paper presents a container infrastructure strategy for AV development, discusses the scenarios in which this strategy is useful, and performs an analysis on container boundary overhead and its impact on a Mix Critical System (MCS). An experiment compared operation runtime and communication delay of running a Gaussian Seidel Algorithm with I/O in four environments: native OS, new container, existing container, and nested container. Running in containers adds a delay to signal response time but behaves more deterministically, and a nested container does not stack up delays but makes the process less deterministic.</p>
+            </details>
+            <div class="links">
+              <a href="https://doi.org/10.1109/CCWC47524.2020.9031129">IEEE Xplore</a>
+              <a href="https://arxiv.org/abs/1911.01075">arXiv</a>
+              <a href="https://github.com/eugland/av-container-infrastructure">Code</a>
+            </div>
+          </div>
+        </li>
+        <li class="entry">
+          <div class="rail">arXiv <span class="yr">2019</span></div>
+          <div class="body">
+            <h3>A Code Injection Method for Rapid Docker Image Building</h3>
+            <p class="meta">Yujing Wang, Qinyang Bao</p>
+            <p class="finding">Rebuilds a Docker image by patching only the changed layer, which cuts rebuild time for interpreted languages from O(n) in layer size to O(1).</p>
+            <details>
+              <summary>Abstract</summary>
+              <p>Docker images are composed of multiple layers, each of which contains a set of instructions and an archive of files. Layers allow Docker to separate a large build task into smaller ones, such that when a part of the program is changed, only the corresponding layer needs to be changed. Yet the current implementation has major inefficiencies that make the rebuilding of an image unnecessarily slow when changes in bottom layers are required. We propose a code injection method that overcomes these inefficiencies by targeting only the changed layer and then bypassing the layer's content checksum. The process is developed for an interpreted language such as Python, where changes can be detected explicitly via text diff tools and run as-is without compilation. We demonstrate that this method reduces rebuild time from O(n), where n is the size of the layer, to O(1).</p>
+            </details>
+            <div class="links">
+              <a href="https://arxiv.org/abs/1911.07444">arXiv</a>
+            </div>
+          </div>
+        </li>
+        <li class="entry">
+          <div class="rail">arXiv <span class="yr">2019</span></div>
+          <div class="body">
+            <h3>Developing a Process in Architecting Microservice Infrastructure with Docker, Kubernetes, and Istio</h3>
+            <p class="meta">Yujing Wang, Darrel Ma</p>
+            <p class="finding">A three-phase process for moving a monolith to microservices on Kubernetes and Istio while the application stays stable throughout.</p>
+            <details>
+              <summary>Abstract</summary>
+              <p>As an application's usage grows, its owner scales up vertically by replacing old machines with more powerful ones. This is expensive and leads to resource waste. The microservice architecture lets developers divide an application into smaller units hosted on multiple machines, enabling horizontal scale-up. We propose a triphasic incremental process to transform a traditional application into a microservice application that guarantees stability during the operation, and demonstrate it on a prototype based on an existing monolithic application. First, the developer splits the monolith into atomic and aggregated services. Second, these services are containerized and deployed on Kubernetes, with Istio establishing pod-level communication, delegating traffic flows, filtering requests, and enabling the autoscaler. Last, we give an algorithm guideline that minimizes inter-service calls by compiling all needed calls into a list and performing one finalized call.</p>
+            </details>
+            <div class="links">
+              <a href="https://arxiv.org/abs/1911.02275">arXiv</a>
+              <a href="https://github.com/eugland/sprincube">Code</a>
+            </div>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <div class="pair" id="education">
+      <section aria-labelledby="education-h">
+        <h2 id="education-h">Education</h2>
+        <ol class="plain">
+          <li>
+            <div class="rail">2021 – 2022</div>
+            <h3>Master of Engineering, Computer Engineering</h3>
+            <p class="meta">University of Waterloo</p>
+          </li>
+          <li>
+            <div class="rail">2016 – 2021</div>
+            <h3>Bachelor of Science, Honours Physics</h3>
+            <p class="meta">University of Waterloo</p>
+          </li>
+        </ol>
+      </section>
+      <section aria-labelledby="tools-h">
+        <h2 id="tools-h">Tools</h2>
+        <dl>
+          <div>
+            <dt class="rail">Languages</dt>
+            <dd>Java, Python, C#, C++, Kotlin, Kusto</dd>
+          </div>
+          <div>
+            <dt class="rail">Infrastructure</dt>
+            <dd>Kubernetes, Docker, Terraform, Azure, AWS, Google Cloud</dd>
+          </div>
+          <div>
+            <dt class="rail">Frameworks</dt>
+            <dd>.NET, Spring Boot, Angular, Node.js, Flask, Android, PyTorch, TensorFlow</dd>
+          </div>
+        </dl>
+      </section>
     </div>
 
-    
-      <div class="news">
-  <h2>Activity</h2>
-  
-    <div class="table-responsive">
-      <table class="table table-sm table-borderless">      
-        <tr>
-          <th scope="row">2021</th>
-          <td>
-              Submitted Manuscript "Candle Eggs with a Phone ..." to IEEE GHTC, will present in August 2021.
-          </td>
-        </tr>
-      
-        <tr>
-          <th scope="row">2020</th>
-          <td> Presented "Adapting a Container Infrastructure for AV Dev" at IEEE CCWC2021, Las Vegas, NV.             
-          </td>
-        </tr>
-      
-        <tr>
-          <th scope="row">2018</th>
-          <td> Authored "Developing a process in architecting microservice infrastructure with Docker, Kubernetes, and Istio" for the client.</td>
-        </tr>
+    <footer>© 2026 Eugene Wang</footer>
 
-        <tr>
-          <th scope="row">2017</th>
-          <td> Won Microsoft Image Cup, Canada Reginal Final for A CNN model to monitor Egg development moniter.</td>
-        </tr>
-      </table>
-    </div>
-  
+  </main>
 </div>
+<script>
+// Mark the section being read in the side navigation.
+const navLinks = [...document.querySelectorAll('.side nav a')];
+const spy = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    for (const link of navLinks) {
+      if (link.hash === '#' + entry.target.id) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    }
+  }
+}, { rootMargin: '-25% 0px -65% 0px' });
+for (const link of navLinks) spy.observe(document.querySelector(link.hash));
 
-    
-
-    
-      <div class="publications">
-  <h2>Publications</h2>
-  <ol class="bibliography">
-<li>
-<div class="row">
-  <div class="col-sm-2 abbr">
-  
-    
-    <abbr class="badge">CCWC</abbr>
-    
-  
-  
-  <!--  -->
-  </div>
-
-  <div id="schuchardt2021collective" class="col-sm-8 anchor">
-      <div class="title">Adapting a Container Infrastructure for Autonomous Vehicle Development</div>
-      <div class="author"><em>Y Wang</em>, Q. Bao</div>
-      <div class="periodical">      
-        <em>In IEEE Cloud Computing Workshop and Conference, CCWC</em> 2021
-      </div>
-    
-    <div class="links">
-      <a class="abstract btn btn-sm z-depth-0" role="button">Abstract</a>
-      <a href="https://ieeexplore.ieee.org/abstract/document/9031129" class="btn btn-sm z-depth-0" role="button" target="_blank">IEEE</a>
-      <a href="https://arxiv.org/pdf/1911.01075" class="btn btn-sm z-depth-0" role="button" target="_blank">Arxiv</a>
-      <a href="https://github.com/eugland/av-container-infrastructure" class="btn btn-sm z-depth-0" role="button" target="_blank">Code</a>
-    </div>
-
-    <!-- Hidden abstract block -->
-    
-    <div class="abstract hidden">
-      <p>In the field of Autonomous Vehicle (AV) development, having a robust yet flexible infrastructure enables code to be continuously integrated and deployed, which in turn accelerates the rapid prototyping process. The platform-agnostic and scalable container infrastructure, often exploited by developers in the cloud domain, presents a viable solution addressing this need in AV development. Developers use tools such as Docker to build containers and Kubernetes to setup container networks. This paper presents a container infrastructure strategy for AV development, discusses the scenarios in which this strategy is useful and performs an analysis on container boundary overhead, and its impact on a Mix Critical System (MCS). An experiment was conducted to compare both operation runtime and communication delay of running a Gaussian Seidel Algorithm with I/O in four different environments: native OS, new container, existing container, and nested container. The comparison reveals that running in containers indeed adds a delay to signal response time, but behaves more deterministically and that nested container does not stack up delays but makes the process less deterministic. With these concerns in mind, the developers may be more informed when setting up the container infrastructure, and take full advantage of the new infrastructure while avoiding some common pitfalls.</p>
-    </div>
-    
-  </div>
-</div>
-</li>
-<li>
-<div class="row">
-  <div class="col-sm-2 abbr">
-    <abbr class="badge">GHTC</abbr>
-  <!--  -->
-  </div>
-
-  <div id="bojchevski2020sparse" class="col-sm-8 anchor">
-    
-      <div class="title">Candle Eggs with a Phone: An Explainable Symmetrical Model for Retail Farmers</div>
-      <div class="author"><em>Y. Wang</em>, A. Siong</div>
-      <div class="periodical">
-        <em>IEEE Global Humanitarian Technology Conference, GHTC</em> 2021
-      </div>
-      <div class="periodical">
-        <em>Microsoft Imagine Cup, Canada Finalist</em> 2017
-      </div>
-
-    <div class="links">
-    
-      <a class="abstract btn btn-sm z-depth-0" role="button">Abstract</a>
-      <a href="https://drive.google.com/file/d/1dW4G7oCqKnM_FU4Z5I4c5XWlwXlTWQyK/view" class="btn btn-sm z-depth-0" role="button" target="_blank">pre-published manuscript</a>    
-    </div>
-
-    <!-- Hidden abstract block -->
-    
-    <div class="abstract hidden">
-      <p>We present a low-cost solution to candle eggs for mid-to-low-income farmers in developing counties with an android app. This lets farmer use their phone’s embedded camera and flashlight, and A DIYed tube as light cocnentrator to shoot the image of half an egg with the other half being obstructed by the tube. The image is symmetrically filled and then placed through Hough transform, and then feed to a pre-trained model on a seven layer CNN network. The model then uses a feature by feature algorithm to provide the logic behind each detection. Our model, with the image of only half an egg can achieve as much as 82% percent accuracy. We offer our code, model, and raw dataset public.</p>
-    </div>
-    
-  </div>
-</div>
-</li>
-<li>
-<div class="row">
-  <div class="col-sm-2 abbr">
-    <abbr class="badge">Project</abbr>
-  <!--  -->
-  </div>
-
-  <div id="bojchevski2020sparse" class="col-sm-8 anchor">
-    
-      <div class="title">Developing a process in architecting microservice infrastructure with Docker, Kubernetes, and Istio</div>
-      <div class="author"><em>Y. Wang</em>, D. Ma</div>
-      <div class="periodical">
-        <em>CGI software development Periodical</em> 2018
-      </div>
-
-    <div class="links">
-    
-      <a class="abstract btn btn-sm z-depth-0" role="button">Abstract</a>
-      <a href="https://arxiv.org/pdf/1911.02275.pdf" class="btn btn-sm z-depth-0" role="button" target="_blank">arXiv</a>  
-      <a href="https://github.com/eugland/sprincube" class="btn btn-sm z-depth-0" role="button" target="_blank">code</a>  
-    </div>
-
-    <!-- Hidden abstract block -->
-    
-    <div class="abstract hidden">
-      <p>As an application usage grows, its owner scales up vertically by replacing old machines with more powerful ones. This methodology is expensive and leads to resource waste. In response to the business needs, internet giants have developed the microservice architecture, which lets developers divide up their application into smaller units that can be hosted on multiple machines, thus enabling horizontal scale up. We propose a triphasic incremental process to transform a traditional application into a microservice application that guarantees stability during the operation. Then we demonstrated such methodology in a prototype microservice application based on an existing monolithic application. First, the developer splits a monolithic application into atomic services and aggregated services. Second, these services are packaged, containerized, and then deployed on Kubernetes. During this stage, Istio is deployed on the Kubernetes cluster to establish pod level communications, delegate traffic flows and filter requests, and enable the autoscaler. Other external add-ons, such as database connections, are defined in service entry. In the last stage, we developed an algorithm guideline to minimize inter-service calls by compiling all needed calls into a list and perform one finalized call. Although it increases memory usage, it avoided the wait time incurred during interservice calls. We then investigated managing configurations using config maps, recommended a pipeline being developed to perform automatic rollover.</p>
-      
-    </div>
-    
-  </div>
-</div>
-</li>
-
-</ol>
-</div>
-
-    
-
-    
-  </article>
-
-</div>
-
-    </div>
-
-    <!-- Footer -->
-
-    
-<footer class="sticky-bottom mt-5">
-  <div class="container">
-    © Copyright 2021 Eugene Wang.
-    Powered by <a href="http://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
-
-    
-    Last updated: June 1, 2021.
-    
-  </div>
-</footer>
-
-
-
-  </body>
-
-  <!-- jQuery -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha512-bLT0Qm9VnAYZDflyKcBaQ2gg0hSYNQrJ8RilYldYQ1FxQYoCLtUjuuRuZo+fjqhx/qtq/1itJ0C2ejDxltZVFg==" crossorigin="anonymous"></script>
-
-  <!-- Bootsrap & MDB scripts -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/2.4.4/umd/popper.min.js" integrity="sha512-eUQ9hGdLjBjY3F41CScH3UX+4JDSI9zXeroz7hJ+RteoCaY+GP/LDoM8AO+Pt+DRFw3nXqsjh9Zsts8hnYv8/A==" crossorigin="anonymous"></script>
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js" integrity="sha512-M5KW3ztuIICmVIhjSqXe01oV2bpe248gOxqmlcYrEzAvws7Pw3z6BK0iGbrwvdrUQUhi3eXgtxp5I8PDo9YfjQ==" crossorigin="anonymous"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mdbootstrap/4.19.1/js/mdb.min.js" integrity="sha512-Mug9KHKmroQFMLm93zGrjhibM2z2Obg9l6qFG2qKjXEXkMp/VDkI4uju9m4QKPjWSwQ6O2qzZEnJDEeCw0Blcw==" crossorigin="anonymous"></script>
-
-  
-<!-- Mansory & imagesLoaded -->
-<script defer src="https://unpkg.com/masonry-layout@4/dist/masonry.pkgd.min.js"></script>
-<script defer src="https://unpkg.com/imagesloaded@4/imagesloaded.pkgd.min.js"></script>
-<script defer src="./assets/js/mansory.js" type="text/javascript"></script>
-
-
-  
-
-
-
-<!-- Load Common JS -->
-<script src="./assets/js/common.js"></script>
-
-<!-- Load DarkMode JS -->
-<script src="./assets/js/dark_mode.js"></script>
-
-
+// Copy the address instead of opening whatever mail program the visitor has.
+const copyStatus = document.getElementById('copy-status');
+document.getElementById('copy-email').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(document.getElementById('email').textContent);
+    copyStatus.textContent = 'Copied';
+  } catch {
+    copyStatus.textContent = 'Select the address to copy';
+  }
+  setTimeout(() => { copyStatus.textContent = ''; }, 2000);
+});
+</script>
+</body>
 </html>
